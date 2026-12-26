@@ -3,7 +3,7 @@
  */
 (function () {
   'use strict';
-  var APP_VERSION = 'v1.1.0';
+  var APP_VERSION = 'v1.2.0';
   const E = window.AppEngine, D = window.APP_DATA, Jeu = window.Jeu, Art = window.Art, Son = window.Son, T = 16;
   const $ = (i) => document.getElementById(i), hyp = Math.hypot, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   E.boot({ id: 'la-derniere-braise', version: APP_VERSION, updateWhen: true, install: { snoozeDays: 7 } });
@@ -50,7 +50,7 @@
   }
   function scene(g, m, ox, oy, w, h, t, tampon, vis) {
     const p = Art.plume(g), S = m.salle; g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#0e0a1a'; g.fillRect(0, 0, w, h); g.save(); if (m.z.donjon && glisseT <= 0) { g.beginPath(); g.rect(S.c * T - ox, S.r * T - oy, S.w * T, S.h * T); g.clip(); } g.translate(-ox, -oy);
-    g.drawImage(calque.fond, ox, oy, w, h, ox, oy, w, h); if (m.z === D.zones.foret) Art.pont(p, m);
+    g.drawImage(calque.fond, ox + calque.mx, oy + calque.my, w, h, ox, oy, w, h); if (m.z === D.zones.foret) Art.pont(p, m);
     if (m.z === D.zones.village) for (let i = 0; i < 14; i++) p.a(0.4 + 0.4 * Math.sin(t * 2 + i), () => p.r(13 * T + 8 + (i * 37) % 128 + Math.sin(t + i) * 2, 17 * T + 9 + (i * 23) % 50, 5, 1, '#8ac4e0'));
     const L = [], dans = (x, y) => x > ox - 40 && y > oy - 50 && x < ox + w + 40 && y < oy + h + 60;
     for (const o of m.objs) if (dans(o.x, o.y)) { if (o.k === 'dalle' || o.k === 'glace') Art.objet(p, o, t, m); else L.push([o.y + (o.k === 'grille' ? 7 : o.k === 'pnj' ? 5 : 4) + (o.py || 0), () => Art.objet(p, o, t, m)]); }
@@ -59,7 +59,8 @@
     for (const e of m.ens) if (dans(e.x, e.y)) L.push([e.y + 4, () => Art.monstre(p, e, t)]); for (const id of Jeu.FRERES) { const b = m.fr[id], u = b === m.m(); L.push([b.y + 4 + (u ? 0.1 : 0), () => { if (u && m.s.f.parti) p.a(0.55, () => p.e(b.x, b.y + 5, 9, 4, { bran: '#ff7a5a', ewen: '#58d4b4', tilio: '#b48af4' }[id]).e(b.x, b.y + 5, 7, 3, '#0a0820')); Art.frere(p, b, t, u, u && vis ? vis[0] : null); }]); }
     for (const c of m.coeurs) L.push([c.y, () => { Art.ombre(p, c.x, c.y + 2, 5); if (c.t < 11 || Math.floor(t * 8) % 2) p.s(Art.O.coeur[0], c.x - 6, c.y - 10 - c.z); }]);
     L.sort((a, b) => a[0] - b[0]); for (const q of L) q[1](); for (const f of m.tirs) Art.tir(p, f, t); if (m.boom) { Art.ombre(p, m.boom.x, m.boom.y + 10, 5); p.s(Art.O.boom[Math.floor(t * 22) % 4], m.boom.x - 7, m.boom.y - 7); }
-    g.drawImage(calque.dessus, ox, oy, w, h, ox, oy, w, h); g.setTransform(1, 0, 0, 1, 0, 0); lumieres(g, m, ox, oy, w, h, t, tampon); g.setTransform(1, 0, 0, 1, -ox, -oy);
+    g.drawImage(calque.dessus, ox + calque.mx, oy + calque.my, w, h, ox, oy, w, h); if (m.z === D.zones.village) for (const [fx, fy] of calque.fumees) for (let i = 0; i < 5; i++) { const v = (t * 0.16 + i / 5 + fx * 0.13) % 1; p.a(0.34 * (1 - v) * Math.min(1, v * 6), () => p.e(fx + Math.sin(t * 0.7 + i * 2) * 2 + v * 9, fy - v * 30, 2.5 + v * 5, 2 + v * 4, '#dcd4e8')); }
+    g.setTransform(1, 0, 0, 1, 0, 0); lumieres(g, m, ox, oy, w, h, t, tampon); g.setTransform(1, 0, 0, 1, -ox, -oy);
     for (const q of bouts) p.r(q.x, q.y - q.z, q.t > q.d * 0.6 ? 1 : q.s, q.t > q.d * 0.6 ? 1 : q.s, q.c); for (const o of ondes) { const v = o.t / 0.4; for (let i = 0; i < 26; i++) { const a = i / 26 * 6.28; p.a(1 - v, () => p.r(o.x + Math.cos(a) * 32 * v, o.y + Math.sin(a) * 26 * v, 3, 3, i % 2 ? '#ffb23c' : '#fff0a8')); } }
     g.restore(); g.setTransform(1, 0, 0, 1, 0, 0);
   }

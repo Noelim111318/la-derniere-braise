@@ -31,7 +31,8 @@ python3 -m http.server 8000
 | `data.js` | **tout le contenu editable** (`window.APP_DATA`) |
 | `jeu.js` | regles du jeu, sans affichage |
 | `gens.js` | personnages et monstres : formes simples, puis volume et lumiere calcules |
-| `art.js` | decors, objets, armes et effets dessines par le code |
+| `lieux.js` | sols, arbres, maisons, chene et objets : peints une fois par lieu |
+| `art.js` | armes, effets et mise en place de tout ce qui bouge |
 | `son.js` | musique et bruitages synthetises |
 | `app.js` | ecran, doigts, lumieres, dialogues ; appelle `AppEngine.boot(...)` |
 | `app.css` | `@import "engine/engine.css"` + couleurs et styles de l'app |

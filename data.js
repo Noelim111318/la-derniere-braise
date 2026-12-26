@@ -33,7 +33,7 @@
       .r(4, 10, 36, 2, ',').r(19, 6, 2, 5, ',').r(7, 7, 2, 3, ',').r(29, 7, 2, 3, ',').r(18, 12, 2, 4, ',').r(8, 12, 2, 1, ',').r(29, 12, 2, 3, ',')
       .r(39, 10, 1, 2, 'E').r(13, 17, 9, 4, '~').p(17, 19, 'm')
       .p(3, 8, 'gg').p(12, 8, 'g').p(24, 13, 'g').p(33, 6, 'gg').p(34, 7, 'g').p(3, 19, 'ggg').p(24, 19, 'gg').p(34, 18, 'g').p(12, 13, 'b').p(13, 13, 'b').p(33, 4, 'b').p(33, 13, '9').p(31, 13, '9').p(25, 3, 'b').p(26, 3, 'b')) }],
-    decor: [{ k: 'forge', c: 15, r: 2, w: 8, h: 4 }, { k: 'maison', c: 5, r: 3, w: 6, h: 4, t: '#a8483c' }, { k: 'maison', c: 27, r: 3, w: 6, h: 4, t: '#4a6a94' }, { k: 'maison', c: 6, r: 13, w: 6, h: 4, t: '#6a7a3c' }, { k: 'maison', c: 27, r: 15, w: 6, h: 4, t: '#8a5a8a' }, { k: 'puits', c: 21, r: 13, w: 2, h: 2 }],
+    decor: [{ k: 'forge', c: 15, r: 2, w: 8, h: 4 }, { k: 'maison', c: 5, r: 3, w: 6, h: 4, t: '#a8483c', e: 'pain' }, { k: 'maison', c: 27, r: 3, w: 6, h: 4, t: '#4a6a94', e: 'tonneau' }, { k: 'maison', c: 6, r: 13, w: 6, h: 4, t: '#6a7a3c', e: 'bois' }, { k: 'maison', c: 27, r: 15, w: 6, h: 4, t: '#8a5a8a', e: 'lierre' }, { k: 'puits', c: 21, r: 13, w: 2, h: 2 }],
     pnj: [{ id: 'aldric', c: 18, r: 6 }, { id: 'isaure', c: 22, r: 7 }, { id: 'odilon', c: 10, r: 8 }, { id: 'gaude', c: 23, r: 15 }, { id: 'pip', c: 14, r: 14 }, { id: 'firmin', c: 37, r: 9 }],
     passages: [{ c: 39, r: 9, w: 1, h: 4, vers: { zone: 'foret', c: 2, r: 11 }, si: (s) => s.f.parti || [FI("Halte ! Ah, c'est vous. Allez voir vos parents à la forge, ils ont l'air de chercher quelqu'un.")] }],
   };

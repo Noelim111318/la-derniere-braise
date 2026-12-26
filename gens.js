@@ -153,13 +153,11 @@
     M.forme('#94664c', (F) => F.e(BX, Y + 11, 6, 5.6), { relief: 5 }); M.forme('#24121e', (F) => (ko ? F.e(BX, Y + 23, 11, 6) : F.poly([BX - 19, Y + 17, BX - 8, Y + 19.6, BX + 8, Y + 19.6, BX + 19, Y + 17, BX + 13, Y + 26, BX, Y + 28, BX - 13, Y + 26])), { plat: 1, max: 1 }); for (const x of ko ? [-6, 4] : [-14, -8, -2, 4, 10]) M.forme('#eadfc0', (F) => F.poly([BX + x, Y + (ko ? 18 : 19 - Math.abs(x) * 0.1), BX + x + 3.6, Y + (ko ? 18 : 19 - Math.abs(x) * 0.1), BX + x + 1.8, Y + (ko ? 22 : 24)]), { relief: 2, sansOmbre: true });
     M.forme('#8a5434', (F) => F.trait(BX + 31, BY - 34, BX + 38, BY - 40, 1.8), { relief: 2 }); M.forme('#c8d4e8', (F) => F.trait(BX + 25, BY - 29, BX + 30, BY - 33, 1.3), { relief: 1 });
   }
-  const FEUILLES = [['#122c30', '#1b423e', '#28594b', '#3d7a5c', '#64a070'], ['#122c30', '#1d4640', '#2c604c', '#438259', '#74aa6c'], ['#112a32', '#193e40', '#24534c', '#36705a', '#5a9470'], ['#142e2e', '#20483c', '#316448', '#4c8656', '#80ac66']];
-  const arbre = (i) => modeler((M) => { for (const [x, y, r] of [[8 + i % 2, 17, 6.6], [24 - i % 2, 17, 6.8], [16, 18, 7.6], [11 - (i > 1 ? 1 : 0), 10, 6.4], [21, 9 + (i % 2), 6.6], [16, 12, 6.4]]) M.forme(FEUILLES[i], (F) => F.e(x, y, r, r * 0.86), { relief: 6 }); for (let k = 0; k < 5; k++) M.ton(7 + (k * 7 + i * 5) % 19, 7 + (k * 5 + i * 3) % 13, 2, 1, 1); }, 32, 28);
 
   const reserve = new Map(), garde = (k, f) => { if (!reserve.has(k)) reserve.set(k, f()); return reserve.get(k); };
   const corps = (id) => garde('g' + id, () => planche(G[id]));
   const bete = (k, f, gauche) => garde('b' + k + f + (gauche ? 'g' : ''), () => (gauche ? retourne(bete(k, f)) : BETES[k][1](f)));
-  const boss = (k) => garde('z' + k, BOSS[k]), feuillage = (i) => garde('f' + i, () => arbre(i));
+  const boss = (k) => garde('z' + k, BOSS[k]);
   function portrait(id) { const o = G[id], c = document.createElement('canvas'); c.width = c.height = 26; const y = Math.max(0, SOL - o.taille + 8 - (id === 'tilio' ? 15 : id === 'odilon' || id === 'gaude' ? 14 : 12)); c.getContext('2d').drawImage(corps(id).bas[0], -5, -y); return c; }
-  root.Gens = { corps, bete, boss, feuillage, portrait, BX, BY, G, planche, modeler, gamme, mele, Forme, L, H, CX, SOL };
+  root.Gens = { corps, bete, boss, portrait, BX, BY, G, planche, modeler, gamme, mele, Forme, L, H, CX, SOL };
 })(window);

@@ -8,7 +8,7 @@
  *     puis ajoute tout nouveau fichier statique a APP_SHELL ci-dessous.
  */
 self.APP_SLUG = 'la-derniere-braise';
-self.APP_VERSION = 'v1.1.0';
+self.APP_VERSION = 'v1.2.0';
 
 self.APP_SHELL = [
   './',
@@ -18,6 +18,7 @@ self.APP_SHELL = [
   './data.js',
   './jeu.js',
   './gens.js',
+  './lieux.js',
   './art.js',
   './son.js',
   './fonts/jersey-15.woff2',
