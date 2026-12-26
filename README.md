@@ -3,6 +3,7 @@
 Un jeu d'action-aventure à l'ancienne, original, en français, dans l'esprit des Zelda et de Secret of Mana. Le feu du dragon qui réchauffe le royaume de Valbraise s'éteint : trois frères, fils d'un forgeron et d'une aventurière, partent chercher trois braises au fond de trois donjons. PWA installable et hors-ligne, sans build, construite sur **pwa-engine**.
 
 - Chapitre 1 : le village, le Bois-Cendre, le Chêne Creux (8 salles et un boss).
+- Chapitre 2 : le Gué noyé, la Crypte engloutie (10 salles, un niveau d'eau à régler, un grappin, un boss). Il commence en parlant aux parents, une fois le premier fini.
 - Trois frères à jouer tour à tour, les deux autres se battent à côté. Trois niveaux de difficulté, prénoms au choix (gardés sur le téléphone).
 - Au doigt, en paysage (conseillé) ou en portrait. Aussi au clavier : flèches ou ZQSD, Espace pour agir, E pour la technique, 1, 2 et 3 pour changer de frère.
 
@@ -11,7 +12,7 @@ Pouce gauche : marcher. Toucher à droite : attaquer, parler, ouvrir, lire. Glis
 
 ## Modifier l'histoire
 Cartes, dialogues, objectifs et indices sont dans `data.js`. Conception et solution (attention, ça dévoile tout, même la fin de l'histoire) : `docs/conception.md`.
-Après chaque modification : `node --test tests/*.test.js` (douze joueurs automatiques terminent le chapitre).
+Après chaque modification : `node --test tests/*.test.js` (des joueurs automatiques terminent les deux chapitres, et un parcours complet vérifie que l'eau n'enferme personne).
 
 ## Lancer en local
 
@@ -31,7 +32,7 @@ python3 -m http.server 8000
 | `data.js` | **tout le contenu editable** (`window.APP_DATA`) |
 | `jeu.js` | regles du jeu, sans affichage |
 | `gens.js` | personnages et monstres : formes simples, puis volume et lumiere calcules |
-| `lieux.js` | sols, arbres, maisons, chene et objets : peints une fois par lieu |
+| `lieux.js` | sols, arbres, maisons, chene, crypte, nappes d'eau et objets : peints une fois par lieu |
 | `art.js` | armes, effets et mise en place de tout ce qui bouge |
 | `son.js` | musique et bruitages synthetises |
 | `app.js` | ecran, doigts, lumieres, dialogues ; appelle `AppEngine.boot(...)` |

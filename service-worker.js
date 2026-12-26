@@ -8,7 +8,7 @@
  *     puis ajoute tout nouveau fichier statique a APP_SHELL ci-dessous.
  */
 self.APP_SLUG = 'la-derniere-braise';
-self.APP_VERSION = 'v1.2.1';
+self.APP_VERSION = 'v2.0.0';
 
 self.APP_SHELL = [
   './',
