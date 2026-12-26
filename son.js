@@ -1,0 +1,44 @@
+/* La Dernière Braise — musique et bruitages synthétisés. Aucun fichier audio, airs originaux. */
+(function (root) {
+  'use strict';
+  let ac = null, out = null, mus = null, bruit = null, on = true, theme = null, pas = 0, quand = 0, timer = 0;
+  const hz = (n) => 440 * Math.pow(2, (n - 69) / 12);
+  function reveil() {
+    if (!on) return;
+    try {
+      if (!ac) { ac = new (window.AudioContext || window.webkitAudioContext)(); out = ac.createGain(); out.gain.value = 0.8; out.connect(ac.destination); mus = ac.createGain(); mus.gain.value = 0.5; mus.connect(out); bruit = ac.createBuffer(1, ac.sampleRate, ac.sampleRate); const d = bruit.getChannelData(0); for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; }
+      if (ac.state !== 'running') ac.resume().catch(() => {}); if (!timer) { quand = ac.currentTime + 0.1; timer = setInterval(boucle, 110); }
+    } catch (e) { ac = null; }
+  }
+  function note(f, t, d, type, v, vers, dest) { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t); if (vers) o.frequency.exponentialRampToValueAtTime(vers, t + d); g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(v, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + d); o.connect(g).connect(dest || out); o.start(t); o.stop(t + d + 0.03); }
+  function vent(t, d, v, f, vers, dest) { const s = ac.createBufferSource(), b = ac.createBiquadFilter(), g = ac.createGain(); s.buffer = bruit; b.type = 'bandpass'; b.frequency.setValueAtTime(f, t); if (vers) b.frequency.exponentialRampToValueAtTime(vers, t + d); g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(0.0008, t + d); s.connect(b).connect(g).connect(dest || out); s.start(t, Math.random() * 0.3, d + 0.02); }
+
+  /* Chaque thème : durée d'une croche, mélodie (0 = silence), basses par mesure, accord (demi-tons). */
+  const m = (n, t, d, v, type) => { if (n) note(hz(n), t, d, type || 'triangle', v, 0, mus); };
+  const THEMES = {
+    village: { L: 0.23, N: 6, air: [69, 0, 72, 76, 0, 74, 72, 0, 71, 69, 0, 0, 67, 0, 71, 74, 0, 72, 71, 0, 67, 64, 0, 0, 65, 0, 69, 72, 0, 71, 69, 0, 67, 65, 0, 64, 64, 0, 68, 71, 0, 68, 69, 0, 0, 0, 0, 0], basse: [45, 45, 43, 48, 41, 41, 40, 45], ton: [[0, 7, 15], [0, 7, 15], [0, 7, 16], [0, 7, 16], [0, 7, 16], [0, 7, 16], [0, 7, 16], [0, 7, 15]],
+      joue(t, i, n, b, a) { m(n, t, 0.5, 0.075); m(n && n + 12, t, 0.18, 0.012, 'sine'); m(b + 12 + a[[0, 1, 2, 1, 2, 1][i]], t, 0.42, 0.028); if (i === 0) m(b, t, 1, 0.1, 'sine'); if (i === 3) m(b + 7, t, 0.5, 0.05, 'sine'); } },
+    foret: { L: 0.2, N: 8, air: [0, 0, 76, 0, 74, 0, 71, 0, 72, 0, 0, 0, 69, 0, 0, 0, 0, 0, 77, 0, 76, 0, 72, 0, 74, 0, 0, 0, 71, 0, 0, 0, 0, 0, 76, 0, 79, 0, 77, 0, 76, 0, 74, 0, 72, 0, 0, 0, 71, 0, 72, 0, 74, 0, 68, 0, 69, 0, 0, 0, 0, 0, 0, 0], basse: [45, 45, 38, 40, 45, 41, 40, 45], ton: [[0, 3, 7], [0, 3, 7], [0, 3, 7], [0, 4, 7], [0, 3, 7], [0, 4, 7], [0, 4, 7], [0, 3, 7]],
+      joue(t, i, n, b, a) { m(n, t, 0.6, 0.06); if (i % 2 === 0) m(b + 12 + a[(i / 2) % 3], t, 0.2, 0.035); if (i === 0 || i === 3 || i === 6) m(b, t, 0.34, 0.1, 'sine'); if (i === 4) vent(t, 0.05, 0.05, 5200, 0, mus); if (i === 0) vent(t, 0.09, 0.09, 160, 0, mus); } },
+    donjon: { L: 0.34, N: 8, air: [57, 0, 0, 60, 0, 0, 59, 0, 0, 0, 52, 0, 0, 0, 0, 0, 57, 0, 0, 62, 0, 0, 60, 0, 0, 0, 63, 0, 62, 0, 0, 0, 65, 0, 0, 64, 0, 0, 60, 0, 0, 0, 57, 0, 0, 0, 0, 0, 56, 0, 0, 59, 0, 0, 62, 0, 0, 0, 57, 0, 0, 0, 0, 0], basse: [33, 33, 38, 33, 41, 33, 40, 33], ton: [[0, 7, 12]],
+      joue(t, i, n, b) { m(n, t, 1.3, 0.055); m(n && n + 12, t + 0.34, 0.8, 0.016, 'sine'); m(n && n + 12, t + 0.68, 0.6, 0.008, 'sine'); if (i === 0) { m(b, t, 2.4, 0.1, 'triangle'); m(b + 12, t, 2.2, 0.03, 'sine'); } if (i === 5 && Math.random() < 0.5) m(88 + Math.floor(Math.random() * 4), t, 0.25, 0.012, 'sine'); } },
+    boss: { L: 0.135, N: 8, air: [69, 0, 0, 69, 0, 72, 0, 71, 0, 0, 68, 0, 69, 0, 0, 0, 69, 0, 0, 69, 0, 74, 0, 72, 0, 0, 71, 0, 68, 0, 0, 0, 77, 0, 0, 76, 0, 74, 0, 72, 0, 74, 0, 0, 71, 0, 0, 0, 69, 0, 71, 0, 72, 0, 74, 0, 76, 0, 0, 0, 75, 0, 76, 0], basse: [45, 44, 45, 40, 41, 43, 45, 40], ton: [[0, 3, 7]],
+      joue(t, i, n, b) { m(n, t, 0.24, 0.05, 'square'); m(n && n - 12, t, 0.2, 0.03, 'square'); m(b - (i % 4 === 2 ? 0 : 0) + (i % 2 ? 12 : 0), t, 0.12, 0.075, 'sawtooth'); if (i % 4 === 0) note(120, t, 0.12, 'sine', 0.22, 45, mus); if (i % 4 === 2) vent(t, 0.08, 0.16, 1800, 0, mus); if (i % 2) vent(t, 0.03, 0.05, 6500, 0, mus); } },
+    calme: { L: 0.3, N: 6, air: [69, 0, 0, 76, 0, 0, 74, 0, 72, 71, 0, 0, 72, 0, 0, 69, 0, 0, 67, 0, 0, 0, 0, 0, 65, 0, 0, 72, 0, 0, 71, 0, 69, 67, 0, 0, 68, 0, 0, 71, 0, 0, 69, 0, 0, 0, 0, 0], basse: [45, 43, 41, 48, 41, 43, 40, 45], ton: [[0, 7, 12]],
+      joue(t, i, n, b) { m(n, t, 1.2, 0.05, 'sine'); m(n && n + 12, t, 0.6, 0.01, 'sine'); if (i % 2 === 0) m(b + 12 + [0, 7, 12][i / 2], t, 0.9, 0.024); if (i === 0) m(b, t, 1.8, 0.08, 'sine'); } },
+  };
+  function boucle() { if (!ac || ac.state !== 'running') return; if (quand < ac.currentTime) quand = ac.currentTime + 0.05; const Q = THEMES[theme]; while (quand < ac.currentTime + 0.32) { if (Q) { const i = pas % Q.N, k = Math.floor(pas / Q.N) % Q.basse.length; Q.joue(quand, i, Q.air[pas % Q.air.length], Q.basse[k], Q.ton[k % Q.ton.length]); } pas++; quand += Q ? Q.L : 0.3; } }
+
+  const suite = (t, L, d, v, type) => L.forEach((n, i) => note(hz(n), t + i * d, i === L.length - 1 ? 0.7 : d * 1.2, type || 'triangle', v));
+  const FX = {
+    pose: (t) => note(500, t, 0.05, 'square', 0.04), toc: (t) => note(620, t, 0.06, 'square', 0.05, 240), change: (t) => { note(520, t, 0.07, 'triangle', 0.12); note(780, t + 0.05, 0.09, 'triangle', 0.1); }, talk: (t) => note(300 + Math.random() * 90, t, 0.05, 'square', 0.025),
+    vent: (t) => vent(t, 0.13, 0.3, 1500, 2600), arc: (t) => { vent(t, 0.08, 0.25, 2400); note(190, t, 0.09, 'triangle', 0.14, 420); }, givre: (t) => { vent(t, 0.3, 0.2, 6000); [92, 95, 99].forEach((n, i) => note(hz(n), t + i * 0.04, 0.2, 'sine', 0.05)); }, flamme: (t) => { vent(t, 0.22, 0.34, 700, 1500); note(180, t, 0.16, 'triangle', 0.08, 330); }, charge: (t) => { vent(t, 0.3, 0.42, 500, 1600); note(110, t, 0.25, 'sawtooth', 0.07, 190); }, lance: (t) => { vent(t, 0.16, 0.25, 900); note(300, t, 0.14, 'triangle', 0.09, 620); }, rattrape: (t) => note(520, t, 0.06, 'triangle', 0.1),
+    touche: (t) => { note(210, t, 0.1, 'square', 0.1, 70); vent(t, 0.07, 0.35, 900); }, mort: (t) => { note(420, t, 0.26, 'square', 0.08, 60); vent(t, 0.24, 0.32, 500); }, aie: (t) => note(330, t, 0.2, 'sawtooth', 0.1, 90), ko: (t) => suite(t, [64, 60, 57, 52], 0.12, 0.1, 'square'), reussi: (t) => suite(t, [69, 72, 76, 81], 0.09, 0.11), coeur: (t) => { note(660, t, 0.08, 'triangle', 0.12); note(990, t + 0.07, 0.12, 'triangle', 0.12); },
+    brule: (t) => { vent(t, 0.6, 0.4, 900, 2400); vent(t + 0.12, 0.3, 0.2, 3000); }, eteint: (t) => vent(t, 0.4, 0.2, 3000, 700), feu: (t) => { vent(t, 0.7, 0.35, 600, 1400); note(196, t, 0.6, 'triangle', 0.08, 392); }, pot: (t) => { vent(t, 0.12, 0.45, 2600); note(700, t, 0.07, 'square', 0.05, 200); }, herbe: (t) => vent(t, 0.09, 0.2, 3200), cible: (t) => { note(1046, t, 0.5, 'sine', 0.13); note(1568, t + 0.07, 0.6, 'sine', 0.07); }, mur: (t) => { vent(t, 0.4, 0.6, 260); note(90, t, 0.3, 'sine', 0.35, 38); }, boum: (t) => { vent(t, 0.4, 0.6, 340); note(120, t, 0.32, 'sine', 0.36, 36); },
+    coffre: (t) => suite(t, [67, 71, 74, 79], 0.12, 0.12), grille: (t) => { for (let i = 0; i < 4; i++) vent(t + i * 0.09, 0.08, 0.34, 420); }, forge: (t) => { for (const d of [0, 0.34, 0.68]) { note(1240, t + d, 0.3, 'square', 0.04, 1180); note(2480, t + d, 0.2, 'sine', 0.05); vent(t + d, 0.05, 0.3, 4000); } }, fin: (t) => suite(t, [69, 69, 72, 76, 72, 81], 0.16, 0.12), rugit: (t) => { note(95, t, 0.9, 'sawtooth', 0.16, 48); vent(t, 0.8, 0.4, 260, 120); }, alerte: (t) => note(740, t, 0.09, 'square', 0.05), sol: (t) => vent(t, 0.3, 0.22, 180), racine: (t) => { vent(t, 0.16, 0.5, 420); note(150, t, 0.14, 'square', 0.08, 320); }, crache: (t) => note(260, t, 0.12, 'triangle', 0.13, 120), noctule: (t) => { note(1900, t, 0.07, 'sine', 0.05, 2500); note(1700, t + 0.08, 0.07, 'sine', 0.05, 2300); }, renvoi: (t) => note(880, t, 0.12, 'triangle', 0.13, 1400), bloc: (t) => vent(t, 0.26, 0.45, 210), dalle: (t) => { note(180, t, 0.1, 'square', 0.08, 120); note(360, t + 0.06, 0.1, 'triangle', 0.08); },
+  };
+  root.Son = {
+    reveil, joue(n) { if (!on || !ac || ac.state !== 'running' || !FX[n]) return; try { FX[n](ac.currentTime + 0.005); } catch (e) { /* tant pis */ } },
+    theme(n) { if (n === theme) return; theme = n; pas = 0; }, regler(v) { on = v; if (!v && ac) ac.suspend().catch(() => {}); if (v) reveil(); }, pause(v) { if (!ac) return; if (v) ac.suspend().catch(() => {}); else if (on) ac.resume().catch(() => {}); }, get on() { return on; }, FX,
+  };
+})(window);

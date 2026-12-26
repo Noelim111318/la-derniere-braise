@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <title>La Dernière Braise</title>
+  <meta name="description" content="Un jeu d'action-aventure à l'ancienne : trois frères, un donjon et un feu à rallumer.">
+  <meta name="app-version" content="v1.0.0">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#1a1020">
+  <meta name="theme-color" content="#2a1a2e">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Braise">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="icons/icon-512.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preload" href="fonts/jersey-15.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<div class="burst-container" id="burst"></div>
+
+<main id="main">
+  <!-- Accueil -->
+  <div class="screen active" id="screen-home">
+    <canvas id="home-art" aria-hidden="true"></canvas>
+    <div class="home-box">
+      <h1><span>La Dernière</span> Braise</h1>
+      <p class="tagline">Le feu du dragon s’éteint. Trois frères partent le rallumer.</p>
+      <div class="home-btns">
+        <button class="pbtn main" id="continue-btn" type="button" hidden>Continuer</button>
+        <button class="pbtn main" id="start-btn" type="button">Nouvelle partie</button>
+      </div>
+      <div class="install-row" id="install-row" hidden>
+        <button class="install-btn" id="install-btn" type="button">Installer le jeu</button>
+        <button class="install-dismiss" id="install-dismiss" type="button">Plus tard</button>
+        <p class="install-hint" id="install-hint" role="status" hidden></p>
+      </div>
+      <p class="home-foot"><button class="lnk" id="install-link" type="button" hidden>Installer le jeu</button><a class="lnk" href="diag.html">Diagnostic <span id="app-version">v1.0.0</span></a></p>
+    </div>
+  </div>
+
+  <!-- Jeu -->
+  <div class="screen" id="screen-play">
+    <h2 class="sr" id="play-title" tabindex="-1">La Dernière Braise</h2>
+    <canvas id="vue"></canvas>
+    <div id="fondu"></div>
+    <div id="lieu" class="lieu" aria-hidden="true"></div>
+    <div id="mot" role="status"></div>
+    <div id="base" class="rond repos"></div><div id="pouce" class="rond repos"></div>
+    <div id="act" class="rond"><b id="act-mot">Frapper</b><i id="act-tech"></i></div>
+    <div id="equipe" role="group" aria-label="Les trois frères"></div>
+    <nav class="outils" aria-label="Commandes">
+      <button class="outil" id="carnet-btn" type="button" aria-label="Carnet d'Isaure : carte et indices"></button>
+      <button class="outil" id="pause-btn" type="button" aria-label="Pause et réglages"></button>
+    </nav>
+    <div id="scene" hidden><div class="bulle"><canvas id="scene-tete" width="44" height="44" aria-hidden="true"></canvas><div class="bulle-c"><b id="scene-nom"></b><p id="scene-t" aria-live="polite"></p><div id="scene-choix"></div></div></div></div>
+  </div>
+
+  <!-- Prénoms -->
+  <div class="veil" id="noms" role="dialog" aria-modal="true" aria-labelledby="noms-t" hidden>
+    <form class="papier" id="noms-f" autocomplete="off">
+      <h2 id="noms-t" tabindex="-1">Qui part à l’aventure&nbsp;?</h2>
+      <p class="petit">Change les prénoms si tu veux. Ils restent sur ce téléphone.</p>
+      <div id="noms-l"></div>
+      <div class="pied"><button class="pbtn" id="noms-non" type="button">Retour</button><button class="pbtn main" type="submit">C’est parti</button></div>
+    </form>
+  </div>
+
+  <!-- Carnet -->
+  <div class="veil" id="carnet" role="dialog" aria-modal="true" aria-labelledby="carnet-t" hidden>
+    <div class="papier">
+      <h2 id="carnet-t" tabindex="-1">Carnet d’Isaure</h2>
+      <div class="deux"><div><p class="but" id="but"></p><div id="notes"></div></div><div id="plan-bloc"><canvas id="plan" width="208" height="150" aria-label="Plan du donjon"></canvas><p class="petit" id="plan-t"></p></div></div>
+      <div class="pied"><button class="pbtn main" id="carnet-non" type="button">Fermer</button></div>
+    </div>
+  </div>
+
+  <!-- Pause -->
+  <div class="veil" id="pause" role="dialog" aria-modal="true" aria-labelledby="pause-t" hidden>
+    <div class="papier">
+      <h2 id="pause-t" tabindex="-1">Pause</h2>
+      <div id="regl"></div>
+      <div class="pied"><button class="pbtn" id="quit-btn" type="button">Quitter (partie sauvegardée)</button><button class="pbtn main" id="pause-non" type="button">Reprendre</button></div>
+    </div>
+  </div>
+
+  <!-- Fin de chapitre -->
+  <div class="veil" id="chapitre" role="dialog" aria-modal="true" aria-labelledby="chapitre-t" hidden>
+    <div class="papier">
+      <h2 id="chapitre-t" tabindex="-1">Fin du premier chapitre</h2>
+      <p id="chapitre-p"></p>
+      <div class="pied"><button class="pbtn" id="chapitre-home" type="button">Accueil</button><button class="pbtn main" id="chapitre-non" type="button">Rester au village</button></div>
+    </div>
+  </div>
+</main>
+
+<script src="data.js"></script>
+<script src="engine/engine.js"></script>
+<script src="jeu.js"></script>
+<script src="art.js"></script>
+<script src="son.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
