@@ -211,7 +211,7 @@
 
     // 3. ce qui pousse et ce qui traîne
     if (D) {
-      for (const S of M.salles) for (let j = 0; j < S.h; j++) for (let i = 0; i < S.w; i++) { const c = S.c + i, r = S.r + j, n = de(c, r, 60), x = c * T, y = r * T; if (k(c, r) & 1) { if (r + 1 < M.h && !(k(c, r + 1) & 1) && !(k(c, r + 1) & 4) && n < 0.13) { p.s(LUEUR, x, y - 1); lum.push([x + 8, y + 8, 24, '#2a7a70']); } } else if (S.plan[j][i] === '.' && k(c, r - 1) & 1 && n < 0.1) p.s(CHAMPI, x + 2, y + 1); else if (S.plan[j][i] === '.' && n > 0.97) { for (let e = 0; e < 3; e++) p.r(x + 3 + e * 4, y + 6 + (e % 2) * 3, 3, 1, ['#b87a3c', '#8a9a4c', '#a85a34'][e]).r(x + 4 + e * 4, y + 5 + (e % 2) * 3, 1, 1, '#d8a060'); } }
+      for (const S of M.salles) for (let j = 0; j < S.h; j++) for (let i = 0; i < S.w; i++) { const c = S.c + i, r = S.r + j, n = de(c, r, 60), x = c * T, y = r * T; if (k(c, r) & 4 && 'km'.includes(S.plan[j][i])) p.s(SOUCHE, x - 2, y + 1); if (k(c, r) & 1) { if (r + 1 < M.h && !(k(c, r + 1) & 1) && !(k(c, r + 1) & 4) && n < 0.13) { p.s(LUEUR, x, y - 1); lum.push([x + 8, y + 8, 24, '#2a7a70']); } } else if (S.plan[j][i] === '.' && k(c, r - 1) & 1 && n < 0.1) p.s(CHAMPI, x + 2, y + 1); else if (S.plan[j][i] === '.' && n > 0.97) { for (let e = 0; e < 3; e++) p.r(x + 3 + e * 4, y + 6 + (e % 2) * 3, 3, 1, ['#b87a3c', '#8a9a4c', '#a85a34'][e]).r(x + 4 + e * 4, y + 5 + (e % 2) * 3, 1, 1, '#d8a060'); } }
       return { fond, dessus, lum, mx, my };
     }
     const libre = (x, y) => lettre(Math.floor(x / T), Math.floor(y / T)) === '.' && !socle.has(Math.floor(x / T) + ',' + Math.floor(y / T)) && lit(x + mx, y + my) === 1 && lit(x + mx + 5, y + my + 5) === 1 && part(4, x, y) < 0.2 && part(2, x, y) < 0.2;
@@ -226,13 +226,14 @@
     const auBord = (c, r) => mur(c, r) && r >= 0 && r + 1 < M.h && !(k(c, r + 1) & 1), F = [];
     for (let r = -dr; r < M.h + dr; r++) for (let c = -dc; c < M.w + dc; c++) if (mur(c, r)) { const bas = auBord(c, r), gr = ((c + (r >> 1)) & 1) === 0 && (bas || ((r & 1) === 0 && !(auBord(c, r + 1) && ((c + ((r + 1) >> 1)) & 1) === 0))); F.push([r + (gr ? 1.1 : 0), c, r, bas, gr]); }
     for (const [, c, r, bas, gr] of F.sort((a, b) => a[0] - b[0])) {
-      const n = de(c, r, 80), x = c * T + 8 + Math.round(n * 4 - 2), y = r * T, e = k(c, r - 1) & 1 && (bas || (r + 2 < M.h && r >= 0 && !(k(c, r + 2) & 1))) ? p : q, im = arbre(gr ? Math.floor(de(c, r, 81) * 4) : 2, gr);
+      const n = de(c, r, 80), x = c * T + 8 + Math.round(n * 4 - 2), y = r * T, e = k(c, r - 1) & 1 && (bas || (r >= 0 && [2, 3].some((j) => r + j < M.h && !(k(c, r + j) & 1)))) ? p : q, im = arbre(gr ? Math.floor(de(c, r, 81) * 4) : 2, gr);
       if (bas) { p.a(0.3, () => p.e(x, y + 17, 13, 4, '#0a1420')); p.s(TRONC[n > 0.5 ? 1 : 0], x - 12, y + 1); } e.s(im, x - im.width / 2, y + (bas ? (gr ? -33 : -18) : gr ? -16 : -9));
     }
     for (const d of (Z.decor || []).slice().sort((a, b) => a.r + a.h - b.r - b.h)) POSE[d.k](p, q, d, lum);
     return { fond, dessus, lum, fumees, mx, my };
   }
   const ILOT = modeler((M) => { M.forme('#9a8c84', (F) => F.e(10, 8, 8, 4.4), { relief: 4 }); M.forme('#7a9a54', (F) => F.e(8, 6, 4.4, 1.8), { relief: 2 }); }, 20, 15);
+  const SOUCHE = modeler((M) => { M.forme('#6e4c3e', (F) => F.poly([3, 6, 16, 6, 15, 14, 12, 17, 7, 17, 4, 14]), { relief: 4 }); M.forme('#c49a70', (F) => F.e(9.6, 6, 7.4, 3.6), { relief: 2 }); M.px(7, 6, 5, 1, '#94684c').px(8, 5, 3, 1, '#94684c'); }, 20, 19); // un moignon de bois dans le vide
   const ilot = (p, x, y) => p.s(ILOT, x - 2, y + 3);
 
   /* -------------------------------------------------------------- Objets */

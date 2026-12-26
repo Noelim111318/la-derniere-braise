@@ -3,7 +3,7 @@
  */
 (function () {
   'use strict';
-  var APP_VERSION = 'v1.2.0';
+  var APP_VERSION = 'v1.2.1';
   const E = window.AppEngine, D = window.APP_DATA, Jeu = window.Jeu, Art = window.Art, Son = window.Son, T = 16;
   const $ = (i) => document.getElementById(i), hyp = Math.hypot, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   E.boot({ id: 'la-derniere-braise', version: APP_VERSION, updateWhen: true, install: { snoozeDays: 7 } });
