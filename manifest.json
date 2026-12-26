@@ -3,7 +3,7 @@
   "name": "La Dernière Braise",
   "short_name": "Braise",
   "description": "Un jeu d'action-aventure à l'ancienne : trois frères, un donjon et un feu à rallumer.",
-  "version": "v1.0.0",
+  "version": "v1.1.0",
   "lang": "fr",
   "dir": "ltr",
   "start_url": "./index.html",

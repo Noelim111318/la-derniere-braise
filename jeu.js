@@ -96,7 +96,7 @@
     /* ------------------------------------------------- Coups et projectiles */
     const deg = (id, ia) => (ia ? 0.3 : 1) * (s.f.fin1 && s.style === 'fort' && { epee: 'bran', arc: 'ewen', baton: 'tilio' }[s.arme] === id ? 1.6 : 1);
     const cadence = (id) => (s.f.fin1 && s.style === 'vite' && { epee: 'bran', arc: 'ewen', baton: 'tilio' }[s.arme] === id ? 0.65 : 1);
-    const visee = (e) => (e.k === 'roncier' && e.ph === 2 && e.ouv <= 0 ? { x: e.x, y: e.y - 40 } : { x: e.x, y: e.y - (e.k === 'noctule' ? 6 : 3) });
+    const visee = (e) => (e.k === 'roncier' && e.ph === 2 && e.ouv <= 0 ? { x: e.x, y: e.y - 54 } : { x: e.x, y: e.y - (e.k === 'noctule' ? 6 : 3) });
     function proche(p, max, voir) { let m = null, d = max; for (const e of M.ens) { if (e.sous) continue; const v = visee(e), q = hyp(v.x - p.x, v.y - p.y) - e.r - (p === M.m() && ecart(ang(p, v), p.dir) < 1 ? 10 : 0) + (e.k === 'mannequin' ? 40 : 0); if (q < d && (!voir || vue(p, v))) { d = q; m = e; } } return m; }
     M.proche = (d) => proche(M.m(), d);
     function epee(p, a, ia) { p.sw = 0.24 * cadence('bran'); p.sw0 = p.sw; p.swA = p.dir = a; p.sens *= -1; p.n++; p.file = null; p.ias = ia; p.tour = false; bouge(p, Math.cos(a) * 4, Math.sin(a) * 4); son('vent'); }
@@ -186,7 +186,7 @@
         b.ouv = 0; b.arm = [5, 2, 4][b.ph] || 0; b.t = 1.6; b.e = 'attend'; son('rugit'); secoue(6); if (b.ph === 3) { M.ens = []; M.pieges = []; M.tirs = []; s.f[M.salle.cleu + ':ok'] = 1; for (const o of M.objs) if (o.k === 'grille' && o.S === M.salle) o.monte = -1; eclats(b.x, b.y - 10, ['#8a5a3c', '#ffb84a', '#fff', '#6a9a5a'], 50, 150); son('mort'); ev('bossFini', { b }); M.apres = 1.3; M.puis = D.scenes.vaincu; } else dire(['', 'Mes ronces ! Bon. Il me reste l’écorce, et elle est dure comme un mur.', 'Mon écorce ! Mais mon cœur est tout là-haut. Essaie donc de l’atteindre.'][b.ph], 4.2, 'roncier'); } return; }
       const bon = b.ph === 0 ? src === 'feu' : b.ph === 1 ? src === 'charge' : src === 'fleche' || src === 'boom'; if (ia) return;
       if (!bon) { son('toc'); if (!b.dit || M.t - b.dit > 5) { b.dit = M.t; dire(['Ses ronces arrêtent les coups. Et si ça brûlait ?', 'Son écorce arrête les coups. Il faudrait cogner beaucoup plus fort.', 'Son cœur est tout en haut, hors de portée des lames.'][b.ph], 2.8); } eclats(b.x + Math.cos(a || 0) * -16, b.y, ['#fff'], 3); return; }
-      b.arm -= b.ph === 0 ? (n > 3 ? 2 : 1) : b.ph === 2 && src === 'boom' ? 2 : 1; b.fl = 0.12; M.stop = 0.06; secoue(4); son(b.ph === 0 ? 'brule' : b.ph === 1 ? 'mur' : 'cible'); eclats(b.x, b.y - (b.ph === 2 ? 40 : 10), b.ph === 0 ? ['#ffb84a', '#ff6a3a', '#6a9a5a'] : b.ph === 1 ? ['#c88a5a', '#8a5a3c'] : ['#ff9ab0', '#fff'], 14, 100);
+      b.arm -= b.ph === 0 ? (n > 3 ? 2 : 1) : b.ph === 2 && src === 'boom' ? 2 : 1; b.fl = 0.12; M.stop = 0.06; secoue(4); son(b.ph === 0 ? 'brule' : b.ph === 1 ? 'mur' : 'cible'); eclats(b.x, b.y - (b.ph === 2 ? 54 : 10), b.ph === 0 ? ['#ffb84a', '#ff6a3a', '#6a9a5a'] : b.ph === 1 ? ['#c88a5a', '#8a5a3c'] : ['#ff9ab0', '#fff'], 14, 100);
       if (b.arm <= 0) { b.ouv = dur3(7, 6, 5); b.e = 'attend'; M.pieges = M.pieges.filter((q) => q.t > q.d); son('reussi'); dire('Il est sonné ! Tous ensemble !', 2); for (const q of [-46, 46]) M.coeurs.push({ x: b.x + q, y: b.y + 46, z: 12, vz: 60, t: 0 }); }
     }
     // Après chaque défaite, le boss laisse un peu plus de temps pour réagir.

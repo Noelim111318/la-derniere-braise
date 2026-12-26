@@ -3,7 +3,7 @@
  */
 (function () {
   'use strict';
-  var APP_VERSION = 'v1.0.0';
+  var APP_VERSION = 'v1.1.0';
   const E = window.AppEngine, D = window.APP_DATA, Jeu = window.Jeu, Art = window.Art, Son = window.Son, T = 16;
   const $ = (i) => document.getElementById(i), hyp = Math.hypot, clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   E.boot({ id: 'la-derniere-braise', version: APP_VERSION, updateWhen: true, install: { snoozeDays: 7 } });
@@ -122,7 +122,7 @@
   function lieu(t) { const el = $('lieu'); el.textContent = typo(t); el.classList.add('la'); lieuT = 2; }
   function bulle() {
     const c = M.scene && M.scene.c, el = $('scene'); if (!c) { if (!el.hidden) { el.hidden = true; dit = null; document.body.classList.remove('scene'); } return; } if (c === dit) return; dit = c; ditT = performance.now(); lacher(); document.body.classList.add('scene'); el.hidden = false;
-    const L = $('scene-choix'); L.replaceChildren(); $('scene-t').textContent = c.t ? typo(M.texte(c.t)) : ''; if (c.t) { el.classList.toggle('narr', c.qui === 'narr'); $('scene-nom').textContent = c.qui === 'narr' ? '' : typo(D.autres[c.qui] || M.s.noms[c.qui]); const g = $('scene-tete').getContext('2d'); g.imageSmoothingEnabled = false; g.clearRect(0, 0, 44, 44); if (c.qui !== 'narr') g.drawImage(Art.portrait(c.qui), 0, 0, 44, 44); Son.joue('talk'); }
+    const L = $('scene-choix'); L.replaceChildren(); $('scene-t').textContent = c.t ? typo(M.texte(c.t)) : ''; if (c.t) { el.classList.toggle('narr', c.qui === 'narr'); $('scene-nom').textContent = c.qui === 'narr' ? '' : typo(D.autres[c.qui] || M.s.noms[c.qui]); if (c.qui !== 'narr') { const P = Art.portrait(c.qui), t = $('scene-tete'); t.width = P.width; t.height = P.height; t.getContext('2d').drawImage(P, 0, 0); } Son.joue('talk'); }
     if (c.choix) c.choix.forEach((o, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = typo(M.texte(o.t)); b.onclick = () => { if (performance.now() - ditT < 350) return; Son.joue('pose'); M.suite(i); suivre(); }; L.append(b); });
   }
   const suivre = () => { evenements(); bulle(); };

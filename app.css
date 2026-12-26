@@ -64,7 +64,7 @@ canvas { image-rendering: pixelated; display: block; }
 /* Dialogues */
 #scene { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; padding: 0 calc(12px + var(--d)) calc(12px + var(--b)) calc(12px + var(--g)); touch-action: none; }
 .bulle { display: flex; gap: 14px; width: 100%; max-width: 660px; box-sizing: border-box; background: #1a1230f4; border: 3px solid #a8744a; box-shadow: 0 0 0 3px #1a1230; padding: 10px 14px 12px; min-height: 92px; }
-#scene-tete { width: 66px; height: 66px; flex: none; background: #3d2a4e; border: 2px solid #6a4a6a; }
+#scene-tete { width: 78px; height: 78px; flex: none; background: #3d2a4e; border: 2px solid #6a4a6a; }
 .bulle-c { flex: 1; min-width: 0; } #scene-nom { font-weight: 400; color: var(--accent); font-size: 19px; } #scene-t { margin: 0; font-size: 22px; line-height: 1.22; text-wrap: pretty; }
 .narr .bulle { border-color: #6a4a6a; } .narr #scene-tete, .narr #scene-nom { display: none; } .narr #scene-t { text-align: center; color: #ffe0b0; }
 #scene-choix { display: flex; flex-direction: column; gap: 7px; } #scene-choix button { text-align: left; background: #3d2a4e; border: 2px solid #8a5f80; min-height: 44px; padding: 6px 12px; font-size: 21px; cursor: pointer; }

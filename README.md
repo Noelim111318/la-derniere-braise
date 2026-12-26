@@ -30,7 +30,8 @@ python3 -m http.server 8000
 | `index.html` | coque + ecrans (`#screen-home`, `#screen-play`) et feuilles (prenoms, carnet, pause) |
 | `data.js` | **tout le contenu editable** (`window.APP_DATA`) |
 | `jeu.js` | regles du jeu, sans affichage |
-| `art.js` | decors, personnages et icones dessines par le code |
+| `gens.js` | personnages et monstres : formes simples, puis volume et lumiere calcules |
+| `art.js` | decors, objets, armes et effets dessines par le code |
 | `son.js` | musique et bruitages synthetises |
 | `app.js` | ecran, doigts, lumieres, dialogues ; appelle `AppEngine.boot(...)` |
 | `app.css` | `@import "engine/engine.css"` + couleurs et styles de l'app |
